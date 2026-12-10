@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TLL HOUSE Edge Starter Kits — Dual-PG Billing &amp; GEO llms.txt v2 Cloudflare Workers</title>
+  <meta name="description" content="Zero-dependency, 100% unit-tested Cloudflare Workers commercial starter kits: PortOne V2 + Xsolla Dual-PG Router (10/10 PASS) & GEO llms.txt v2 + Schema.org JSON-LD Edge Kit (9/9 PASS)." />
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569;
+      --line: #e2e8f0; --accent: #0f172a; --blue: #2563eb; --emerald: #059669;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 28px 20px 72px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 30px; }
+    .brand { font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+    .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; }
+    .pill.ok { background: #ecfdf5; color: var(--emerald); border-color: #a7f3d0; }
+    h1 { font-size: clamp(26px, 3.6vw, 40px); line-height: 1.22; margin: 10px 0 12px; letter-spacing: -0.025em; }
+    .lead { color: var(--muted); font-size: 16.5px; max-width: 860px; margin: 0 0 28px; }
+    .kits { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 30px; }
+    @media (max-width: 880px) { .kits { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; box-shadow: 0 2px 6px rgba(15,23,42,0.04); display: flex; flex-direction: column; justify-content: space-between; }
+    .price-box { background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 16px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .price-main { font-size: 24px; font-weight: 800; color: var(--ink); }
+    .price-sub { font-size: 13px; color: var(--muted); }
+    ul.feat { padding-left: 18px; margin: 10px 0 16px; color: #1e293b; font-size: 14.5px; }
+    ul.feat li { margin-bottom: 6px; }
+    .cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    a.btn, button.btn {
+      display: inline-flex; justify-content: center; align-items: center; text-decoration: none;
+      padding: 11px 16px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; border: none;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-ghost { background: #f1f5f9; color: var(--ink); border: 1px solid #cbd5e1; }
+    .sandbox { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-top: 16px; }
+    .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 880px) { .sim-grid { grid-template-columns: 1fr; } }
+    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 10px; font-size: 12.2px; overflow-x: auto; max-height: 260px; }
+    input, select { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; margin-top: 4px; margin-bottom: 10px; }
+    footer { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  </style>
+  <!-- WAVE29_EDGEKITS_PATCH_APPLIED -->
+  <link rel="canonical" href="https://aljjang95.github.io/tll-edge-starter-kits/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TLL HOUSE · Production Edge Code Kits" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:title" content="TLL HOUSE Edge Starter Kits — Dual-PG Billing & GEO llms.txt v2 Cloudflare Workers" />
+  <meta property="og:description" content="Zero-dependency, 19/19 unit-tested Cloudflare Workers commercial starter kits (PortOne V2 + Xsolla MoR Dual-PG & GEO llms.txt v2), backed by 48h turnkey integration." />
+  <meta property="og:url" content="https://aljjang95.github.io/tll-edge-starter-kits/" />
+  <meta property="og:image" content="https://outwork.tllhouse.com/og/hub.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TLL HOUSE Edge Starter Kits — Dual-PG Billing & GEO llms.txt v2" />
+  <meta name="twitter:description" content="Zero-dependency Cloudflare Workers Dual-PG & AI Search GEO kits + 10 Enterprise Turnkey Reference Suites." />
+  <meta name="twitter:image" content="https://outwork.tllhouse.com/og/hub.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tllhouse.com/#organization","name":"The Luxury Lord (TLL HOUSE)","url":"https://tllhouse.com/","taxID":"849-09-03410","duns":"696696021"},{"@type":"SoftwareSourceCode","@id":"https://aljjang95.github.io/tll-edge-starter-kits/#dual-pg-kit","name":"Cloudflare Workers Dual-PG Starter Kit v1.0.0 (PortOne V2 + Xsolla MoR + D1)","url":"https://aljjang95.github.io/tll-edge-starter-kits/","programmingLanguage":["TypeScript","JavaScript"],"runtimePlatform":"Cloudflare Workers","author":{"@id":"https://tllhouse.com/#organization"}},{"@type":"SoftwareSourceCode","@id":"https://aljjang95.github.io/tll-edge-starter-kits/#geo-llms-kit","name":"GEO llms.txt v2 + Schema.org JSON-LD Edge Kit v1.0.0","url":"https://aljjang95.github.io/tll-edge-starter-kits/","programmingLanguage":["TypeScript","JavaScript"],"runtimePlatform":"Cloudflare Workers","author":{"@id":"https://tllhouse.com/#organization"}}]}</script>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand">TLL HOUSE · Production Edge Code Kits</div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="pill ok">0 npm Runtime Bloat · 19/19 node:test PASS</span>
+        <a class="btn btn-primary" id="topShowcaseBtn" href="https://aljjang95.github.io/tll-enterprise-10-showcase/" target="_blank" rel="noopener" style="padding:6px 12px;font-size:12.5px">엔터프라이즈 10종 쇼케이스 ↗</a>
+        <a class="btn btn-ghost" id="topCapPdfBtn" href="https://aljjang95.github.io/tll-enterprise-10-showcase/assets/TLL_ENTERPRISE_1PAGE_CAPABILITY_KO.pdf" target="_blank" rel="noopener" style="padding:6px 12px;font-size:12.5px">1p 역량서 PDF ⬇</a>
+        <a class="btn btn-ghost" id="topOutworkBtn" href="https://outwork.tllhouse.com/" target="_blank" rel="noopener" style="padding:6px 12px;font-size:12.5px">Outwork 68+ 진단 허브 ↗</a>
+        <button class="btn btn-ghost" id="langBtn" style="padding:6px 12px;font-size:12.5px">EN / 한국어 전환</button>
+      </div>
+    </nav>
+
+    <span class="pill">Instant Commercial License · Cloudflare Workers Native ESM</span>
+    <h1 id="heroTitle">PG 심사 반려·해외 결제 이탈·AI 검색 누락을 하루 만에 끝내는 클린룸 엣지 스타터 킷 2종</h1>
+    <p class="lead" id="heroLead">
+      외부 무거운 npm 의존성 <code>0개</code>, Web Crypto 순수 표준 API와 결정론적 단위 테스트(<code>19/19 PASS</code>)로 검증된 프로덕션 Cloudflare Workers 상용 코드 번들입니다. 세금계산서·카드 즉시 발주 및 48시간 커스텀 연동 트랙을 함께 지원합니다.
+    </p>
+
+    <div class="kits">
+      <article class="card">
+        <div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+            <span class="pill ok">KIT #1 · 10/10 PASS (161ms)</span>
+            <span class="pill">PortOne V2 + Xsolla MoR + D1</span>
+          </div>
+          <h2 style="margin:4px 0 8px;font-size:21px">Cloudflare Workers Dual-PG Starter Kit v1.0.0</h2>
+          <p style="color:var(--muted);font-size:14.5px;margin:0 0 12px">
+            국내 신용카드(<code>CARD</code>) 우선 라우팅 + 간편결제 자동 폴백(PortOne V2)과 해외 200개국 글로벌 세금·부가세 대행(Xsolla MoR)을 단일 엣지 워커에서 분기합니다.
+          </p>
+          <ul class="feat">
+            <li><strong>국가·통화 기반 자동 PG 라우팅:</strong> <code>KR/KRW</code> PortOne V2 vs 글로벌 Xsolla MoR 무중단 폴백</li>
+            <li><strong>Web Crypto HMAC-SHA256 서명 검증:</strong> 상수 시간 비교(Timing-safe) + 리플레이 공격 차단</li>
+            <li><strong>Cloudflare D1 멱등성(Idempotent) 원장:</strong> 중복 웹훅 이중 지급 <code>0%</code> 보장 SQL 마이그레이션 포함</li>
+            <li><strong>PG 실심사 통과용 CSP 헤더 빌더:</strong> KG이니시스·토스·카카오·Xsolla 도메인 화이트리스트 내장</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price-box">
+            <div>
+              <div class="price-main">₩199,000 <span style="font-size:15px;font-weight:600;color:var(--muted)">/ $149 USD</span></div>
+              <div class="price-sub">Standard 1-Project · Agency Unlimited: ₩390,000 ($299)</div>
+            </div>
+            <span class="pill ok">v1.0.0 Ready</span>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://tllhouse.com/apply/?kind=outsource&amp;mode=48h&amp;kit=dual-pg-v1" target="_blank" rel="noopener">즉시 구매 · 48h 설치 신청</a>
+            <a class="btn btn-ghost" href="https://outwork.tllhouse.com/tools/global-mor-tax-pricing-calc/" target="_blank" rel="noopener">무료 PG·MoR 수수료 계산기</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+            <span class="pill ok">KIT #2 · 9/9 PASS (123ms)</span>
+            <span class="pill">llms.txt v2 + Schema.org @graph</span>
+          </div>
+          <h2 style="margin:4px 0 8px;font-size:21px">GEO llms.txt v2 + Schema.org JSON-LD Edge Kit v1.0.0</h2>
+          <p style="color:var(--muted);font-size:14.5px;margin:0 0 12px">
+            ChatGPT(<code>OAI-SearchBot</code>), Gemini, Claude, Perplexity가 자사 도메인과 가격·FAQ를 공식 1차 출처로 인용하도록 만드는 초경량 Cloudflare Workers GEO 엔진입니다.
+          </p>
+          <ul class="feat">
+            <li><strong>동적 <code>/llms.txt</code> &amp; <code>/llms-full.txt</code> 응답기:</strong> 라우트 카탈로그 기반 실시간 AI 색인 마크다운 서빙</li>
+            <li><strong>XSS-Safe <code>Schema.org @graph</code> 컴파일러:</strong> <code>Organization</code> + <code>SoftwareApplication</code> + <code>FAQPage</code> 통합</li>
+            <li><strong>100점 만점 Answer-First 감사기:</strong> 첫 문단 결론 배치·수치 밀도·구조화 FAQ 자동 채점</li>
+            <li><strong>10대 AI 검색 봇 <code>robots.txt</code> 빌더:</strong> 검색 인용 봇 허용 &amp; 무단 학습 크롤러 분리 제어</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price-box">
+            <div>
+              <div class="price-main">₩99,000 <span style="font-size:15px;font-weight:600;color:var(--muted)">/ $79 USD</span></div>
+              <div class="price-sub">Standard 1-Project · Agency Unlimited: ₩220,000 ($179)</div>
+            </div>
+            <span class="pill ok">v1.0.0 Ready</span>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-dark" href="https://tllhouse.com/apply/?kind=outsource&amp;mode=48h&amp;kit=geo-edge-v1" target="_blank" rel="noopener">즉시 구매 · 도메인 적용 신청</a>
+            <a class="btn btn-ghost" href="https://outwork.tllhouse.com/tools/geo-ai-visibility-llms-generator/" target="_blank" rel="noopener">무료 GEO 가시성 3초 진단</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <section class="sandbox">
+      <h2 style="margin:0 0 6px;font-size:19px">Interactive Architecture Preview Sandbox (100% In-Browser Simulation)</h2>
+      <p style="margin:0 0 16px;font-size:14px;color:var(--muted)">구매 전 Dual-PG 국가별 결제 라우팅 페이로드와 GEO <code>llms.txt</code> v2 / <code>@graph</code> JSON-LD 출력을 즉시 시뮬레이션해 보세요.</p>
+      <div class="sim-grid">
+        <div>
+          <label style="font-size:12.5px;font-weight:700">Kit #1 — Buyer Country &amp; Currency Routing Test</label>
+          <select id="simCountry">
+            <option value="KR">KR · South Korea (KRW 199,000 — PortOne V2 CARD Primary + EasyPay Fallback)</option>
+            <option value="US">US · United States (USD 149.00 — Xsolla Global MoR Tax-Handled)</option>
+            <option value="JP">JP · Japan (JPY 22,000 — Xsolla Global MoR Consumption Tax Included)</option>
+          </select>
+          <pre id="simPgOut"></pre>
+        </div>
+        <div>
+          <label style="font-size:12.5px;font-weight:700">Kit #2 — Brand Domain for Live GEO Edge Preview</label>
+          <input id="simBrand" value="Acme Cloud AI (https://acme.example.com)" />
+          <pre id="simGeoOut"></pre>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="sandbox" id="enterpriseBridgeCard" style="margin-top:22px;background:linear-gradient(180deg,#ffffff 0%,#eff6ff 100%);border-color:#bfdbfe">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
+        <div style="max-width:680px">
+          <span class="pill">V10_40CUTS · 100% REMOTE SOLO FULL-STACK TURNKEY</span>
+          <h2 id="bridgeHeading" style="margin:8px 0 6px;font-size:19px">코드킷을 넘어 풀스택 엔터프라이즈 시스템 턴키 구축이 필요하신가요?</h2>
+          <p id="bridgeDesc" style="margin:0;font-size:14px;color:var(--muted)">ERP·하이브리드 RAG·핀테크·크롤러·구독정산·스마트공장·병의원·3PL WMS·에듀테크 LMS 10대 상용 아키텍처 쇼케이스와 1페이지 한/영 역량 브리프(PDF)를 즉시 확인하고 48시간 내 작동 시안을 받아보세요.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-primary" id="btmShowcaseBtn" href="https://aljjang95.github.io/tll-enterprise-10-showcase/" target="_blank" rel="noopener">V10 10종 쇼케이스 열람 ↗</a>
+          <a class="btn btn-ghost" id="btmKoPdfBtn" href="https://aljjang95.github.io/tll-enterprise-10-showcase/assets/TLL_ENTERPRISE_1PAGE_CAPABILITY_KO.pdf" target="_blank" rel="noopener">KO 1p 역량서 PDF ⬇</a>
+          <a class="btn btn-ghost" id="btmEnPdfBtn" href="https://aljjang95.github.io/tll-enterprise-10-showcase/assets/TLL_ENTERPRISE_1PAGE_CAPABILITY_EN.pdf" target="_blank" rel="noopener">EN 1p Capability PDF ⬇</a>
+          <a class="btn btn-dark" id="btmApply48hBtn" href="https://tllhouse.com/apply/?kind=outsource&mode=48h" target="_blank" rel="noopener">48시간 작동 시안 신청 →</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div><strong>더 럭셔리 로드 (The Luxury Lord / TLL HOUSE)</strong> · 사업자등록번호 849-09-03410 · 대표 양경렬</div>
+      <div>문의 및 B2B 세금계산서 즉시 발주: <a href="mailto:gyeongryeol@tllhouse.com">gyeongryeol@tllhouse.com</a> · <a href="https://outwork.tllhouse.com/" id="ftOutworkLink">Outwork 68+ 무료 비즈니스 진단 허브</a> · <a href="https://aljjang95.github.io/tll-enterprise-10-showcase/" id="ftShowcaseLink">엔터프라이즈 10종 쇼케이스</a> · <a href="https://whitelabel.tllhouse.com/">화이트라벨 포털</a> · <a href="https://club.tllhouse.com/">일타 클럽</a></div>
+    </footer>
+  </div>
+
+  <script>
+    let isEn = false;
+    document.getElementById('langBtn').addEventListener('click', () => {
+      isEn = !isEn;
+      document.getElementById('heroTitle').textContent = isEn
+        ? 'Ship Global Dual-PG Billing & AI Search (GEO) Citation on Cloudflare Workers in 15 Minutes'
+        : 'PG 심사 반려·해외 결제 이탈·AI 검색 누락을 하루 만에 끝내는 클린룸 엣지 스타터 킷 2종';
+      document.getElementById('topShowcaseBtn').textContent = isEn ? 'Enterprise 10 Showcase ↗' : '엔터프라이즈 10종 쇼케이스 ↗';
+      document.getElementById('topShowcaseBtn').href = isEn ? 'https://aljjang95.github.io/tll-enterprise-10-showcase/?lang=en' : 'https://aljjang95.github.io/tll-enterprise-10-showcase/';
+      document.getElementById('topCapPdfBtn').textContent = isEn ? 'EN 1p Brief PDF ⬇' : '1p 역량서 PDF ⬇';
+      document.getElementById('topCapPdfBtn').href = isEn ? 'https://aljjang95.github.io/tll-enterprise-10-showcase/assets/TLL_ENTERPRISE_1PAGE_CAPABILITY_EN.pdf' : 'https://aljjang95.github.io/tll-enterprise-10-showcase/assets/TLL_ENTERPRISE_1PAGE_CAPABILITY_KO.pdf';
+      document.getElementById('topOutworkBtn').textContent = isEn ? 'Outwork 68+ Free Hub ↗' : 'Outwork 68+ 진단 허브 ↗';
+      document.getElementById('topOutworkBtn').href = isEn ? 'https://outwork.tllhouse.com/?lang=en' : 'https://outwork.tllhouse.com/';
+      document.getElementById('bridgeHeading').textContent = isEn
+        ? 'Need a Full-Stack Enterprise SaaS/ERP System Built Turnkey in 48h?'
+        : '코드킷을 넘어 풀스택 엔터프라이즈 시스템 턴키 구축이 필요하신가요?';
+      document.getElementById('bridgeDesc').textContent = isEn
+        ? 'Explore 10 verified enterprise reference suites (V10_40CUTS), download our 1-page KO/EN capability brief PDF, and request a working web prototype within 48 hours.'
+        : 'ERP·하이브리드 RAG·핀테크·크롤러·구독정산·스마트공장·병의원·3PL WMS·에듀테크 LMS 10대 상용 아키텍처 쇼케이스와 1페이지 한/영 역량 브리프(PDF)를 즉시 확인하고 48시간 내 작동 시안을 받아보세요.';
+      document.getElementById('btmShowcaseBtn').textContent = isEn ? 'Explore V10 10-Suite Hub ↗' : 'V10 10종 쇼케이스 열람 ↗';
+      document.getElementById('btmShowcaseBtn').href = isEn ? 'https://aljjang95.github.io/tll-enterprise-10-showcase/?lang=en' : 'https://aljjang95.github.io/tll-enterprise-10-showcase/';
+      document.getElementById('btmApply48hBtn').textContent = isEn ? 'Request 48h Prototype →' : '48시간 작동 시안 신청 →';
+      document.getElementById('btmApply48hBtn').href = isEn ? 'https://tllhouse.com/apply/?kind=outsource&mode=48h&lang=en' : 'https://tllhouse.com/apply/?kind=outsource&mode=48h';
+      document.getElementById('heroLead').textContent = isEn
+        ? 'Zero npm runtime bloat. 19/19 deterministic node:test suites passing out of the box. Built for SaaS founders, web game studios, and D2C/B2B agencies.'
+        : '외부 무거운 npm 의존성 0개, Web Crypto 순수 표준 API와 결정론적 단위 테스트(19/19 PASS)로 검증된 프로덕션 Cloudflare Workers 상용 코드 번들입니다. 세금계산서·카드 즉시 발주 및 48시간 커스텀 연동 트랙을 함께 지원합니다.';
+    });
+
+    function renderSim() {
+      const c = document.getElementById('simCountry').value;
+      const pgPayload = c === 'KR'
+        ? {
+            provider: 'PORTONE_V2',
+            payMethod: 'CARD',
+            fallbackPayMethods: ['KAKAOPAY', 'TOSSPAY'],
+            currency: 'KRW',
+            amount: 199000,
+            idempotencyTable: 'd1_payment_webhook_events',
+            cspFrameSrc: ['https://*.portone.io', 'https://*.inicis.com', 'https://*.tosspayments.com']
+          }
+        : {
+            provider: 'XSOLLA_MOR',
+            merchantOfRecordVatHandled: true,
+            buyerCountry: c,
+            currency: c === 'JP' ? 'JPY' : 'USD',
+            amount: c === 'JP' ? 22000 : 149,
+            webhookSignatureHeader: 'Authorization: Signature < SHA256-HMAC >',
+            idempotencyTable: 'd1_payment_webhook_events'
+          };
+      document.getElementById('simPgOut').textContent = JSON.stringify(pgPayload, null, 2);
+
+      const b = document.getElementById('simBrand').value.trim() || 'Acme Cloud AI';
+      document.getElementById('simGeoOut').textContent = [
+        '# ' + b,
+        '> Verified Answer-First SaaS & API platform served at the Cloudflare Edge with Schema.org @graph JSON-LD.',
+        '',
+        '## AI-Citable Endpoints',
+        '- /llms.txt (Concise index for OAI-SearchBot, ClaudeBot, PerplexityBot)',
+        '- /llms-full.txt (Full specification & pricing matrix)',
+        '- Answer-First Readiness Score: 96 / 100 (CERTIFIED)'
+      ].join('\n');
+    }
+    document.getElementById('simCountry').addEventListener('change', renderSim);
+    document.getElementById('simBrand').addEventListener('input', renderSim);
+    renderSim();
+    try { if (new URLSearchParams(window.location.search).get('lang') === 'en') { document.getElementById('langBtn').click(); } } catch (e) {}
+  </script>
+</body>
+</html>

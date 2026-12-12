@@ -1,0 +1,11 @@
+{
+  "name": "@tllhouse/edge-starter-kits",
+  "version": "1.1.0",
+  "description": "Production Cloudflare Workers + D1 + R2 starter modules: HMAC webhook verification, sliding-window rate guard, Dual-PG idempotency & R2 lazy chunk routing.",
+  "type": "module",
+  "main": "src/edge-kit.mjs",
+  "scripts": {
+    "test": "node --test test/edge-kit.test.mjs"
+  },
+  "license": "MIT"
+}
